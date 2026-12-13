@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskNest: живая страница</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">TaskNest</a>
+      <nav id="nav" class="nav">
+        <a href="#features">Возможности</a>
+        <a href="#steps">Как это работает</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button id="menu-btn" class="menu-btn">Меню</button>
+      <a href="#" class="btn">Войти</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Все задачи команды в одном месте</h1>
+          <p>TaskNest помогает планировать работу, делить задачи и видеть, кто чем занят.</p>
+          <a href="#features" class="btn btn-big">Попробовать бесплатно</a>
+        </div>
+        <aside class="board">
+          <h3>Сегодня</h3>
+          <p id="counter" class="counter">Здесь появится счётчик задач</p>
+          <div id="task-list" class="task-list">
+            <p class="task done">Созвон с командой</p>
+            <p class="task">Сверстать лендинг</p>
+            <p class="task">Отправить домашнее задание</p>
+          </div>
+          <form id="task-form" class="task-form">
+            <input id="task-input" type="text" placeholder="Новая задача">
+            <button class="btn" type="submit">Добавить</button>
+          </form>
+          <p id="hint" class="hint"></p>
+          <p id="message" class="message"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>Возможности</h2>
+        <div class="features">
+          <article class="feature feature-wide">
+            <h3>Доски и колонки</h3>
+            <p>Каждый проект живёт на своей доске. Задачи двигаются по колонкам: нужно сделать, в работе, готово.</p>
+          </article>
+          <article class="feature">
+            <h3>Сроки</h3>
+            <p>У каждой задачи есть дата, и ничего не теряется.</p>
+          </article>
+          <article class="feature">
+            <h3>Команда</h3>
+            <p>Видно, кто за что отвечает.</p>
+          </article>
+          <article class="feature feature-wide">
+            <h3>Комментарии</h3>
+            <p>Обсуждение идёт прямо в задаче, а не в десяти разных чатах.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" class="section section-gray">
+      <div class="container">
+        <h2>Как это работает</h2>
+        <div class="steps">
+          <div class="step"><span class="num">1</span> Создайте доску</div>
+          <div class="step"><span class="num">2</span> Добавьте задачи</div>
+          <div class="step"><span class="num">3</span> Пригласите команду</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts" class="footer">
+    <div class="container footer-inner">
+      <p>TaskNest, 2026</p>
+      <button id="theme-btn" class="theme-btn">Тёмная тема</button>
+      <p>hello@tasknest.kz</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
