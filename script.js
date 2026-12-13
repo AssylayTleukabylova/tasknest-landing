@@ -1,48 +1,37 @@
 
 const title = document.querySelector("h1");
+console.log(title.textContent);
 
-if (title) {
-  console.log(title.textContent);
-}
-
-const counter = document.getElementById("counter-text");
+const counter = document.getElementById("counter");
 const taskList = document.getElementById("task-list");
-const themeBtn = document.getElementById("theme-btn");
-const menuBtn = document.getElementById("menu-btn");
-const nav = document.getElementById("nav");
-const form = document.getElementById("task-form");
-const input = document.getElementById("task-input");
-const message = document.getElementById("message");
-const hint = document.getElementById("hint");
 
 function updateCounter() {
   const all = document.querySelectorAll(".task");
   const done = document.querySelectorAll(".task.done");
 
-  if (counter) {
-    counter.textContent = "Задач: " + all.length + ", выполнено: " + done.length;
-  }
+  counter.textContent = "Задач: " + all.length + ", выполнено: " + done.length;
 }
 
 updateCounter();
 
-if (themeBtn) {
-  themeBtn.addEventListener("click", function () {
-    document.body.classList.toggle("dark");
+const themeBtn = document.getElementById("theme-btn");
 
-    if (document.body.classList.contains("dark")) {
-      themeBtn.textContent = "Светлая тема";
-    } else {
-      themeBtn.textContent = "Тёмная тема";
-    }
-  });
-}
+themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
 
-if (menuBtn && nav) {
-  menuBtn.addEventListener("click", function () {
-    nav.classList.toggle("open");
-  });
-}
+  if (document.body.classList.contains("dark")) {
+    themeBtn.textContent = "Светлая тема";
+  } else {
+    themeBtn.textContent = "Тёмная тема";
+  }
+});
+
+const menuBtn = document.getElementById("menu-btn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", function () {
+  nav.classList.toggle("open");
+});
 
 function toggleTask(event) {
   event.currentTarget.classList.toggle("done");
@@ -55,45 +44,44 @@ tasks.forEach(task => {
   task.addEventListener("click", toggleTask);
 });
 
-if (form && input && taskList && message) {
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
+const form = document.getElementById("task-form");
+const input = document.getElementById("task-input");
+const message = document.getElementById("message");
 
-    const text = input.value.trim();
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    if (text === "") {
-      message.textContent = "Введите название задачи";
-      return;
-    }
+  const text = input.value.trim();
 
-    const task = document.createElement("p");
-    task.className = "task";
-    task.textContent = text;
+  if (text === "") {
+    message.textContent = "Введите название задачи";
+    return;
+  }
 
-    task.addEventListener("click", toggleTask);
+  const task = document.createElement("p");
+  task.className = "task";
+  task.textContent = text;
 
-    taskList.append(task);
+  task.addEventListener("click", toggleTask);
 
-    message.textContent = "Задача добавлена";
+  taskList.append(task);
 
-    input.value = "";
+  message.textContent = "Задача добавлена";
 
-    if (hint) {
-      hint.textContent = "";
-    }
+  input.value = "";
+  hint.textContent = "";
 
-    updateCounter();
-  });
-}
+  updateCounter();
+});
 
-if (input && hint) {
-  input.addEventListener("input", function () {
-    hint.textContent = "Символов: " + input.value.length + " из 30";
+const hint = document.getElementById("hint");
 
-    if (input.value.length > 30) {
-      hint.style.color = "red";
-    } else {
-      hint.style.color = "gray";
-    }
-  });
-}
+input.addEventListener("input", function () {
+  hint.textContent = "Символов: " + input.value.length + " из 30";
+
+  if (input.value.length > 30) {
+    hint.style.color = "red";
+  } else {
+    hint.style.color = "gray";
+  }
+});
