@@ -1,0 +1,32 @@
+Git commands — tasknest-landing
+Инициализация Git
+
+git init
+
+Проверка состояния проекта
+
+git status
+
+Подключение GitHub-репозитория
+
+git remote add origin https://github.com/USERNAME/tasknest-landing.git
+
+Проверка удалённого репозитория
+
+git remote -v
+
+Добавление файлов
+
+git add .
+
+Первый коммит
+
+git commit -m "[feat] Добавление лендинга"
+
+Переименование ветки
+
+git branch -M main
+
+Отправка проекта на GitHub
+
+git push -u origin main
