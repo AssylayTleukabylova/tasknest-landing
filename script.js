@@ -6,11 +6,16 @@ const counter = document.getElementById("counter");
 const taskList = document.getElementById("task-list");
 
 function updateCounter() {
+  // Находим все задачи на странице
   const all = document.querySelectorAll(".task");
+
+  // Считаем только выполненные задачи
   const done = document.querySelectorAll(".task.done");
 
+  // Выводим общее количество и количество выполненных задач
   counter.textContent = "Задач: " + all.length + ", выполнено: " + done.length;
 }
+
 
 updateCounter();
 
